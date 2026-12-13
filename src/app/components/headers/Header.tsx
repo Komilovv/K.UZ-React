@@ -57,11 +57,11 @@ export default function Header({ cartCount, isLoggedIn }: HeaderProps) {
                                 <Button className="auth-button signup">{t("signup")}</Button>
                             </>
                         )}
-                        {/* <IconButton aria-label={t("basket")}>
+                        <IconButton aria-label={t("basket")}>
                             <Badge badgeContent={cartCount} className="basket-badge">
                                 <ShoppingBagOutlinedIcon />
                             </Badge>
-                        </IconButton> */}
+                        </IconButton>
                     </Stack>
                 </Stack>
             </Container>
