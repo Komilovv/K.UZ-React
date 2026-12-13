@@ -4,6 +4,7 @@ import type { Product } from "../../../lib/types/product";
 
 const initialState: ProductsPageState = {
     products: [],
+    chosenProduct: null,
 };
 
 const productsPageSlice = createSlice({
@@ -13,10 +14,13 @@ const productsPageSlice = createSlice({
         setProducts: (state, action: PayloadAction<Product[]>) => {
             state.products = action.payload;
         },
+        setChosenProduct: (state, action: PayloadAction<Product>) => {
+            state.chosenProduct = action.payload;
+        },
     },
 });
 
-export const { setProducts } = productsPageSlice.actions;
+export const { setProducts, setChosenProduct } = productsPageSlice.actions;
 
 const ProductsPageReducer = productsPageSlice.reducer;
 export default ProductsPageReducer;

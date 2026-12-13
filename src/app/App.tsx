@@ -19,7 +19,7 @@ function App() {
             )}
             <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/products" element={<ProductsPage />} />
+                <Route path="/products/*" element={<ProductsPage />} />
                 <Route path="/orders" element={<div />} />
                 <Route path="/member-page" element={<div />} />
                 <Route path="/help" element={<div />} />
