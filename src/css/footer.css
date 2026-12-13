@@ -1,0 +1,37 @@
+.footer {
+    margin-top: 72px;
+    padding: 48px 0 16px;
+    background: #111;
+    color: #ccc;
+}
+
+.footer-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.footer h3 {
+    margin: 0 0 8px;
+    color: #fff;
+    font-weight: 400;
+}
+
+.footer nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.footer-rights {
+    margin: 32px 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: #888;
+}
