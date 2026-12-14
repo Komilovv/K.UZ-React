@@ -4,7 +4,9 @@ import { useTranslation } from "react-i18next";
 import { retrieveNewProducts } from "./selector";
 import ProductCard from "../../components/products/ProductCard";
 
-export default function NewProducts() {
+import type { CartItem } from "../../../lib/types/search";
+
+export default function NewProducts({ onAdd }: { onAdd: (item: CartItem) => void }) {
     const { t } = useTranslation();
     const products = useSelector(retrieveNewProducts);
 
@@ -14,7 +16,7 @@ export default function NewProducts() {
             {products.length ? (
                 <Box className="product-grid">
                     {products.map((product) => (
-                        <ProductCard key={product._id} product={product} />
+                        <ProductCard key={product._id} product={product} onAdd={onAdd} />
                     ))}
                 </Box>
             ) : (

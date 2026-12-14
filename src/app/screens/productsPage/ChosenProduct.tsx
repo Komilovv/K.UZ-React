@@ -16,9 +16,12 @@ import { serverApi } from "../../../lib/config";
 import { formatPrice } from "../../../lib/format";
 import { retrieveChosenProduct } from "./selector";
 import { setChosenProduct } from "./slice";
+import { toCartItem } from "../../hooks/useBasket";
 import "../../../css/products.css";
 
-export default function ChosenProduct() {
+import type { CartItem } from "../../../lib/types/search";
+
+export default function ChosenProduct({ onAdd }: { onAdd: (item: CartItem) => void }) {
     const { t } = useTranslation();
     const { productId } = useParams();
     const dispatch = useDispatch();
@@ -85,7 +88,11 @@ export default function ChosenProduct() {
                                 <AddIcon />
                             </IconButton>
                         </Stack>
-                        <Button className="pill-button buy" disabled={left < 1}>
+                        <Button
+                            className="pill-button buy"
+                            disabled={left < 1}
+                            onClick={() => onAdd(toCartItem(chosenProduct, quantity))}
+                        >
                             {t(left < 1 ? "outOfStock" : "addToBasket")}
                         </Button>
                     </Stack>

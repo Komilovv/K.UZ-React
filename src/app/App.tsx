@@ -6,6 +6,7 @@ import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
 import MemberService from "./services/MemberService";
 import { useGlobals } from "./hooks/useGlobals";
+import useBasket from "./hooks/useBasket";
 import { sweetErrorHandling } from "../lib/sweetAlert";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
@@ -13,6 +14,7 @@ import ProductsPage from "./screens/productsPage";
 function App() {
     const location = useLocation();
     const { setAuthMember } = useGlobals();
+    const basket = useBasket();
     const [signupOpen, setSignupOpen] = useState(false);
     const [loginOpen, setLoginOpen] = useState(false);
 
@@ -26,8 +28,7 @@ function App() {
         }
     };
 
-    // cartCount is temporary until the basket is ready
-    const headerProps = { cartCount: 0, setSignupOpen, setLoginOpen, handleLogoutRequest };
+    const headerProps = { ...basket, setSignupOpen, setLoginOpen, handleLogoutRequest };
 
     return (
         <>
@@ -37,8 +38,8 @@ function App() {
                 <OtherNavbar {...headerProps} />
             )}
             <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/products/*" element={<ProductsPage />} />
+                <Route path="/" element={<HomePage onAdd={basket.onAdd} />} />
+                <Route path="/products/*" element={<ProductsPage onAdd={basket.onAdd} />} />
                 <Route path="/orders" element={<div />} />
                 <Route path="/member-page" element={<div />} />
                 <Route path="/help" element={<div />} />

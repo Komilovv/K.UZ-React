@@ -7,3 +7,7 @@ export const Messages = {
     error4: "Message is empty!",
     error5: "Only jpg, jpeg and png images are allowed!",
 };
+
+// Same numbers as createOrder in the backend
+export const DELIVERY_FEE = 3000;
+export const FREE_DELIVERY_FROM = 50000;

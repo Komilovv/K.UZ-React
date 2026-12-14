@@ -5,8 +5,15 @@ import { useTranslation } from "react-i18next";
 import type { Product } from "../../../lib/types/product";
 import { serverApi } from "../../../lib/config";
 import { formatPrice } from "../../../lib/format";
+import { toCartItem } from "../../hooks/useBasket";
+import type { CartItem } from "../../../lib/types/search";
 
-export default function ProductCard({ product }: { product: Product }) {
+interface ProductCardProps {
+    product: Product;
+    onAdd: (item: CartItem) => void;
+}
+
+export default function ProductCard({ product, onAdd }: ProductCardProps) {
     const { t } = useTranslation();
     const image = product.productImages[0];
     const left = product.productLeftCount;
@@ -17,7 +24,9 @@ export default function ProductCard({ product }: { product: Product }) {
                 <Link to={`/products/${product._id}`}>
                     {image && <img src={`${serverApi}/${image}`} alt={product.productName} />}
                 </Link>
-                <IconButton className="product-card-bag" aria-label={t("basket")} disabled={left < 1}>
+                <IconButton className="product-card-bag" aria-label={t("addToBasket")} disabled={left < 1}
+                    onClick={() => onAdd(toCartItem(product))}
+                >
                     <ShoppingBagOutlinedIcon />
                 </IconButton>
                 {left < 5 && (

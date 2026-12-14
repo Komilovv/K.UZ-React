@@ -1,22 +1,21 @@
-import { Badge, Box, Button, Container, IconButton, Menu, MenuItem, Select, Stack } from "@mui/material";
+import { Box, Button, Container, IconButton, Menu, MenuItem, Select, Stack } from "@mui/material";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
-import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { languages } from "../../../lib/i18n";
 import { useGlobals } from "../../hooks/useGlobals";
+import Basket, { type BasketProps } from "./Basket";
 import "../../../css/navbar.css";
 
-export interface HeaderProps {
-    cartCount: number;
+export interface HeaderProps extends BasketProps {
     setSignupOpen: (open: boolean) => void;
-    setLoginOpen: (open: boolean) => void;
     handleLogoutRequest: () => void;
 }
 
-export default function Header({ cartCount, setSignupOpen, setLoginOpen, handleLogoutRequest }: HeaderProps) {
+export default function Header(props: HeaderProps) {
+    const { setSignupOpen, setLoginOpen, handleLogoutRequest } = props;
     const { authMember } = useGlobals();
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const { t, i18n } = useTranslation();
@@ -80,11 +79,7 @@ export default function Header({ cartCount, setSignupOpen, setLoginOpen, handleL
                                 </Button>
                             </>
                         )}
-                        <IconButton aria-label={t("basket")}>
-                            <Badge badgeContent={cartCount} className="basket-badge">
-                                <ShoppingBagOutlinedIcon />
-                            </Badge>
-                        </IconButton>
+                        <Basket {...props} />
                     </Stack>
                 </Stack>
             </Container>

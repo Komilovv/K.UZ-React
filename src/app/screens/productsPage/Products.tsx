@@ -14,7 +14,9 @@ import "../../../css/products.css";
 const LIMIT = 8;
 const orders = ["createdAt", "productViews", "productPrice"];
 
-export default function Products() {
+import type { CartItem } from "../../../lib/types/search";
+
+export default function Products({ onAdd }: { onAdd: (item: CartItem) => void }) {
     const { t } = useTranslation();
     const dispatch = useDispatch();
     const products = useSelector(retrieveProducts);
@@ -91,7 +93,7 @@ export default function Products() {
             {products.length ? (
                 <Box className="product-grid">
                     {products.map((product) => (
-                        <ProductCard key={product._id} product={product} />
+                        <ProductCard key={product._id} product={product} onAdd={onAdd} />
                     ))}
                 </Box>
             ) : (

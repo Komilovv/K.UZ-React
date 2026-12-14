@@ -7,7 +7,9 @@ import { setNewProducts, setPopularProducts } from "./slice";
 import ProductService from "../../services/ProductService";
 import "../../../css/home.css";
 
-export default function HomePage() {
+import type { CartItem } from "../../../lib/types/search";
+
+export default function HomePage({ onAdd }: { onAdd: (item: CartItem) => void }) {
     const dispatch = useDispatch();
 
     useEffect(() => {
@@ -26,9 +28,9 @@ export default function HomePage() {
 
     return (
         <main className="homepage">
-            <NewProducts />
+            <NewProducts onAdd={onAdd} />
             <Categories />
-            <PopularProducts />
+            <PopularProducts onAdd={onAdd} />
         </main>
     );
 }
