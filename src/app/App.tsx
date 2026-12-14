@@ -1,14 +1,33 @@
+import { useState } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
+import AuthenticationModal from "./components/auth";
+import MemberService from "./services/MemberService";
+import { useGlobals } from "./hooks/useGlobals";
+import { sweetErrorHandling } from "../lib/sweetAlert";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 
 function App() {
     const location = useLocation();
-    // Temporary values until login and basket are ready
-    const headerProps = { cartCount: 0, isLoggedIn: false };
+    const { setAuthMember } = useGlobals();
+    const [signupOpen, setSignupOpen] = useState(false);
+    const [loginOpen, setLoginOpen] = useState(false);
+
+    /** HANDLERS **/
+    const handleLogoutRequest = async () => {
+        try {
+            await new MemberService().logout();
+            setAuthMember(null);
+        } catch (err) {
+            sweetErrorHandling(err);
+        }
+    };
+
+    // cartCount is temporary until the basket is ready
+    const headerProps = { cartCount: 0, setSignupOpen, setLoginOpen, handleLogoutRequest };
 
     return (
         <>
@@ -25,6 +44,12 @@ function App() {
                 <Route path="/help" element={<div />} />
             </Routes>
             <Footer />
+            <AuthenticationModal
+                signupOpen={signupOpen}
+                loginOpen={loginOpen}
+                handleSignupClose={() => setSignupOpen(false)}
+                handleLoginClose={() => setLoginOpen(false)}
+            />
         </>
     );
 }

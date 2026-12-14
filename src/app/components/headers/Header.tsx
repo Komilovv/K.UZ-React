@@ -1,18 +1,24 @@
-import { Badge, Box, Button, Container, IconButton, MenuItem, Select, Stack } from "@mui/material";
+import { Badge, Box, Button, Container, IconButton, Menu, MenuItem, Select, Stack } from "@mui/material";
 import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
+import { useState } from "react";
 import { Link, NavLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { languages } from "../../../lib/i18n";
+import { useGlobals } from "../../hooks/useGlobals";
 import "../../../css/navbar.css";
 
 export interface HeaderProps {
     cartCount: number;
-    isLoggedIn: boolean;
+    setSignupOpen: (open: boolean) => void;
+    setLoginOpen: (open: boolean) => void;
+    handleLogoutRequest: () => void;
 }
 
-export default function Header({ cartCount, isLoggedIn }: HeaderProps) {
+export default function Header({ cartCount, setSignupOpen, setLoginOpen, handleLogoutRequest }: HeaderProps) {
+    const { authMember } = useGlobals();
+    const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const { t, i18n } = useTranslation();
 
     return (
@@ -27,8 +33,8 @@ export default function Header({ cartCount, isLoggedIn }: HeaderProps) {
                     <nav className="navbar-links">
                         <NavLink to="/" end>{t("home")}</NavLink>
                         <NavLink to="/products">{t("products")}</NavLink>
-                        {isLoggedIn && <NavLink to="/orders">{t("orders")}</NavLink>}
-                        {isLoggedIn && <NavLink to="/member-page">{t("myPage")}</NavLink>}
+                        {authMember && <NavLink to="/orders">{t("orders")}</NavLink>}
+                        {authMember && <NavLink to="/member-page">{t("myPage")}</NavLink>}
                         <NavLink to="/help">{t("help")}</NavLink>
                     </nav>
 
@@ -47,14 +53,31 @@ export default function Header({ cartCount, isLoggedIn }: HeaderProps) {
                         <IconButton aria-label={t("search")}>
                             <SearchOutlinedIcon />
                         </IconButton>
-                        {isLoggedIn ? (
-                            <IconButton aria-label={t("account")}>
-                                <PersonOutlineIcon />
-                            </IconButton>
+                        {authMember ? (
+                            <>
+                                <IconButton aria-label={t("account")} onClick={(e) => setAnchorEl(e.currentTarget)}>
+                                    <PersonOutlineIcon />
+                                </IconButton>
+                                <Menu anchorEl={anchorEl} open={Boolean(anchorEl)} onClose={() => setAnchorEl(null)}>
+                                    <MenuItem disabled>{authMember.memberNick}</MenuItem>
+                                    <MenuItem
+                                        onClick={() => {
+                                            setAnchorEl(null);
+                                            handleLogoutRequest();
+                                        }}
+                                    >
+                                        {t("logout")}
+                                    </MenuItem>
+                                </Menu>
+                            </>
                         ) : (
                             <>
-                                <Button className="auth-button">{t("login")}</Button>
-                                <Button className="auth-button signup">{t("signup")}</Button>
+                                <Button className="auth-button" onClick={() => setLoginOpen(true)}>
+                                    {t("login")}
+                                </Button>
+                                <Button className="auth-button signup" onClick={() => setSignupOpen(true)}>
+                                    {t("signup")}
+                                </Button>
                             </>
                         )}
                         <IconButton aria-label={t("basket")}>

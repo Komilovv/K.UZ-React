@@ -1,0 +1,27 @@
+.auth-form {
+    gap: 16px;
+    padding: 8px 0 16px;
+}
+
+.auth-form h2 {
+    margin: 0;
+    text-align: center;
+    font-weight: 300;
+    text-transform: uppercase;
+}
+
+.auth-submit {
+    background: #111 !important;
+    color: #fff !important;
+    border-radius: 999px !important;
+    padding: 12px !important;
+}
+
+.auth-submit.Mui-disabled {
+    opacity: 0.4;
+}
+
+/* keep alerts above the dialog */
+.swal2-container {
+    z-index: 2000 !important;
+}
