@@ -1,0 +1,71 @@
+.user-page {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    align-items: start;
+    gap: 40px;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.settings {
+    gap: 20px;
+}
+
+.settings-image {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.settings-image .MuiAvatar-root {
+    width: 96px;
+    height: 96px;
+}
+
+.settings-image p {
+    margin: 8px 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.settings-upload {
+    color: #111 !important;
+    border: 1px solid #111 !important;
+    border-radius: 999px !important;
+    padding: 6px 20px !important;
+}
+
+.settings-save {
+    align-self: flex-start;
+    color: #fff !important;
+    background: #111 !important;
+    border-radius: 999px !important;
+    padding: 10px 48px !important;
+}
+
+.settings-save.Mui-disabled {
+    opacity: 0.4;
+}
+
+.user-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    background: #f6f6f6;
+    border-radius: 16px;
+    padding: 32px 20px;
+}
+
+.user-card .MuiAvatar-root {
+    width: 96px;
+    height: 96px;
+}
+
+@media (max-width: 900px) {
+    .user-page {
+        grid-template-columns: 1fr;
+    }
+}

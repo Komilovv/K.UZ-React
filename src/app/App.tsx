@@ -11,6 +11,7 @@ import { sweetErrorHandling } from "../lib/sweetAlert";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
+import UserPage from "./screens/userPage";
 
 function App() {
     const location = useLocation();
@@ -41,7 +42,7 @@ function App() {
                 <Route path="/" element={<HomePage onAdd={basket.onAdd} />} />
                 <Route path="/products/*" element={<ProductsPage onAdd={basket.onAdd} />} />
                 <Route path="/orders" element={<OrdersPage />} />
-                <Route path="/member-page" element={<div />} />
+                <Route path="/member-page" element={<UserPage />} />
                 <Route path="/help" element={<div />} />
             </Routes>
             <Footer />

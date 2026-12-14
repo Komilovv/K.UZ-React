@@ -24,3 +24,11 @@ export interface LoginInput {
     memberNick: string;
     memberPassword: string;
 }
+
+export interface MemberUpdateInput {
+    memberNick: string;
+    memberPhone: string;
+    memberAddress: string;
+    memberDesc: string;
+    memberImage?: File;
+}
