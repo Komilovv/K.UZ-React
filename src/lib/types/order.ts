@@ -1,4 +1,5 @@
 import { OrderStatus } from "../enums/order.enum";
+import type { Product } from "./product";
 
 export interface OrderItem {
     _id: string;
@@ -17,4 +18,23 @@ export interface Order {
     createdAt: string;
     updatedAt: string;
     orderItems?: OrderItem[];
+    productData?: Product[];
+}
+
+export interface OrderItemInput {
+    itemQuantity: number;
+    itemPrice: number;
+    productId: string;
+    orderId?: string;
+}
+
+export interface OrderInquiry {
+    page: number;
+    limit: number;
+    orderStatus: OrderStatus;
+}
+
+export interface OrderUpdateInput {
+    orderId: string;
+    orderStatus: OrderStatus;
 }

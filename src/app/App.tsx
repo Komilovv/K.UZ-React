@@ -10,6 +10,7 @@ import useBasket from "./hooks/useBasket";
 import { sweetErrorHandling } from "../lib/sweetAlert";
 import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
+import OrdersPage from "./screens/ordersPage";
 
 function App() {
     const location = useLocation();
@@ -18,7 +19,6 @@ function App() {
     const [signupOpen, setSignupOpen] = useState(false);
     const [loginOpen, setLoginOpen] = useState(false);
 
-    /** HANDLERS **/
     const handleLogoutRequest = async () => {
         try {
             await new MemberService().logout();
@@ -40,7 +40,7 @@ function App() {
             <Routes>
                 <Route path="/" element={<HomePage onAdd={basket.onAdd} />} />
                 <Route path="/products/*" element={<ProductsPage onAdd={basket.onAdd} />} />
-                <Route path="/orders" element={<div />} />
+                <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/member-page" element={<div />} />
                 <Route path="/help" element={<div />} />
             </Routes>
