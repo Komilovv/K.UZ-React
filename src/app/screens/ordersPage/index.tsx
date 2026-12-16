@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Box, Button, CircularProgress, Container, Stack, Tab, Tabs } from "@mui/material";
-import { Navigate } from "react-router";
+import { Navigate, useLocation } from "react-router";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { OrderStatus } from "../../../lib/enums/order.enum";
@@ -24,12 +24,12 @@ export default function OrdersPage() {
     const dispatch = useDispatch();
     const { authMember } = useGlobals();
     const { t, i18n } = useTranslation();
+    const location = useLocation();
     const [activeTab, setActiveTab] = useState<OrderTab>("PAUSE");
     const [loading, setLoading] = useState(true);
     const [busyOrderId, setBusyOrderId] = useState<string | null>(null);
 
     const loadOrders = useCallback(async () => {
-        setLoading(true);
         try {
             const service = new OrderService();
             const baseInquiry = { page: 1, limit: 100 };
@@ -50,7 +50,7 @@ export default function OrdersPage() {
 
     useEffect(() => {
         if (authMember) void loadOrders();
-    }, [authMember, loadOrders]);
+    }, [authMember, loadOrders, location.key]); // key: reload after a new order
 
     const updateOrder = async (orderId: string, orderStatus: OrderStatus, successMessage: string) => {
         if (!authMember || busyOrderId) return;
@@ -113,7 +113,10 @@ export default function OrdersPage() {
                                 emptyText={t("ordersEmptyPaused")}
                                 busyOrderId={busyOrderId}
                                 currency={currency}
-                                onCancel={(id) => updateOrder(id, OrderStatus.DELETE, t("orderCancelled"))}
+                                onCancel={(id) => {
+                                    if (window.confirm(t("confirmCancel")))
+                                        updateOrder(id, OrderStatus.DELETE, t("orderCancelled"));
+                                }}
                                 onPay={(id) => updateOrder(id, OrderStatus.PROCESS, t("orderPaymentConfirmed"))}
                                 t={t}
                                 language={i18n.language}
@@ -160,6 +163,7 @@ interface ListProps {
 function OrderItems({ order, language, imageBase, currency }: {
     order: Order; language: string; imageBase: string; currency: (amount: number) => string;
 }) {
+    const { t } = useTranslation();
     const products = order.productData ?? [];
     const date = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeStyle: "short" }).format(new Date(order.createdAt));
 
@@ -190,12 +194,12 @@ function OrderItems({ order, language, imageBase, currency }: {
                 })}
             </Box>
             <Box className="orders-summary">
-                <span>{/* localized label supplied by the parent */}</span>
-                <Box className="orders-summary-values">
-                    <span>{currency(order.orderTotal - order.orderDelivery)}</span>
-                    <span>{currency(order.orderDelivery)}</span>
-                    <strong>{currency(order.orderTotal)}</strong>
-                </Box>
+                <span>{t("items")}</span>
+                <span dir="ltr">{currency(order.orderTotal - order.orderDelivery)}</span>
+                <span>{t("deliveryFee")}</span>
+                <span dir="ltr">{currency(order.orderDelivery)}</span>
+                <strong>{t("total")}</strong>
+                <strong dir="ltr">{currency(order.orderTotal)}</strong>
             </Box>
         </>
     );
@@ -220,9 +224,6 @@ function OrderList({ emptyText, busyOrderId, onCancel, onPay, t, language, image
     return <>{list.map((order) => (
         <Box className="orders-card" key={order._id}>
             <OrderItems order={order} language={language} imageBase={imageBase} currency={currency} />
-            <Box className="orders-summary-labels">
-                <span>{t("items")}</span><span>{t("deliveryFee")}</span><strong>{t("total")}</strong>
-            </Box>
             <Box className="orders-actions">
                 <Button className="orders-cancel" disabled={Boolean(busyOrderId)} onClick={() => onCancel(order._id)}>
                     {busyOrderId === order._id ? t("loading") : t("cancelOrder")}
@@ -243,9 +244,6 @@ function ProcessOrderList({ emptyText, busyOrderId, onReceive, t, language, imag
     return <>{orders.map((order) => (
         <Box className="orders-card" key={order._id}>
             <OrderItems order={order} language={language} imageBase={imageBase} currency={currency} />
-            <Box className="orders-summary-labels">
-                <span>{t("items")}</span><span>{t("deliveryFee")}</span><strong>{t("total")}</strong>
-            </Box>
             <Box className="orders-actions">
                 <span className="orders-status">{t("ordersInProcess")}</span>
                 <Button className="orders-receive" disabled={Boolean(busyOrderId)} onClick={() => onReceive(order._id)}>
@@ -262,9 +260,6 @@ function FinishedOrderList({ emptyText, t, language, imageBase, currency }: Omit
     return <>{orders.map((order) => (
         <Box className="orders-card" key={order._id}>
             <OrderItems order={order} language={language} imageBase={imageBase} currency={currency} />
-            <Box className="orders-summary-labels">
-                <span>{t("items")}</span><span>{t("deliveryFee")}</span><strong>{t("total")}</strong>
-            </Box>
             <Box className="orders-actions">
                 <span className="orders-status orders-status-finished">{t("ordersFinished")}</span>
             </Box>

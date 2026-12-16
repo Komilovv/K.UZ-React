@@ -1,5 +1,4 @@
 import { Box, Button, Container, IconButton, Menu, MenuItem, Select, Stack } from "@mui/material";
-import SearchOutlinedIcon from "@mui/icons-material/SearchOutlined";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlined";
 import { useState } from "react";
 import { Link, NavLink } from "react-router";
@@ -7,6 +6,7 @@ import { useTranslation } from "react-i18next";
 import { languages } from "../../../lib/i18n";
 import { useGlobals } from "../../hooks/useGlobals";
 import Basket, { type BasketProps } from "./Basket";
+import Search from "./Search";
 import "../../../css/navbar.css";
 
 export interface HeaderProps extends BasketProps {
@@ -49,9 +49,7 @@ export default function Header(props: HeaderProps) {
                                 <MenuItem key={lang.code} value={lang.code}>{lang.label}</MenuItem>
                             ))}
                         </Select>
-                        <IconButton aria-label={t("search")}>
-                            <SearchOutlinedIcon />
-                        </IconButton>
+                        <Search />
                         {authMember ? (
                             <>
                                 <IconButton aria-label={t("account")} onClick={(e) => setAnchorEl(e.currentTarget)}>

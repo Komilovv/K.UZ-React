@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Route, Routes, useLocation } from "react-router";
+import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
@@ -12,6 +12,7 @@ import HomePage from "./screens/homePage";
 import ProductsPage from "./screens/productsPage";
 import OrdersPage from "./screens/ordersPage";
 import UserPage from "./screens/userPage";
+import HelpPage from "./screens/helpPage";
 
 function App() {
     const location = useLocation();
@@ -19,6 +20,11 @@ function App() {
     const basket = useBasket();
     const [signupOpen, setSignupOpen] = useState(false);
     const [loginOpen, setLoginOpen] = useState(false);
+
+    // A new page starts from the top
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
 
     const handleLogoutRequest = async () => {
         try {
@@ -43,7 +49,8 @@ function App() {
                 <Route path="/products/*" element={<ProductsPage onAdd={basket.onAdd} />} />
                 <Route path="/orders" element={<OrdersPage />} />
                 <Route path="/member-page" element={<UserPage />} />
-                <Route path="/help" element={<div />} />
+                <Route path="/help" element={<HelpPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Footer />
             <AuthenticationModal

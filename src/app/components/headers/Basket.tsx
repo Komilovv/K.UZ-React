@@ -5,6 +5,7 @@ import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddIcon from "@mui/icons-material/Add";
 import RemoveIcon from "@mui/icons-material/Remove";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
 import { DELIVERY_FEE, FREE_DELIVERY_FROM, serverApi } from "../../../lib/config";
@@ -26,6 +27,7 @@ export default function Basket(props: BasketProps) {
     const { cartItems, onAdd, onRemove, onDelete, onDeleteAll, setLoginOpen } = props;
     const { t } = useTranslation();
     const { authMember } = useGlobals();
+    const navigate = useNavigate();
     const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
     const [loading, setLoading] = useState(false);
 
@@ -47,6 +49,7 @@ export default function Basket(props: BasketProps) {
             await new OrderService().createOrder(cartItems);
             onDeleteAll();
             handleClose();
+            navigate("/orders");
             sweetTopSuccessAlert(t("orderCreated"));
         } catch (err) {
             console.log(err);

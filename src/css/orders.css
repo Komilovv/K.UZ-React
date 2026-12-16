@@ -128,25 +128,15 @@
     font-weight: 500;
 }
 
-.orders-summary-labels,
-.orders-summary-values {
+.orders-summary {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 12px;
-}
-
-.orders-summary-labels {
-    margin-top: 18px;
-    color: #888;
-    font-size: 12px;
-}
-
-.orders-summary-values {
-    margin-top: 5px;
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding-top: 16px;
     font-size: 14px;
 }
 
-.orders-summary-values strong {
+.orders-summary strong {
     color: #a65f6b;
     font-size: 16px;
 }
@@ -251,16 +241,6 @@
         width: 56px;
         height: 56px;
         flex-basis: 56px;
-    }
-
-    .orders-summary-labels,
-    .orders-summary-values {
-        gap: 6px;
-        font-size: 11px;
-    }
-
-    .orders-summary-values {
-        font-size: 12px;
     }
 
     .orders-actions .MuiButton-root {

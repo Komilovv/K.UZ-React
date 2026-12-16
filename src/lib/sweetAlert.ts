@@ -16,6 +16,7 @@ export const sweetErrorHandling = (err: unknown) => {
 
 export const sweetTopSuccessAlert = (message: string) =>
     Swal.fire({
+        toast: true, // a toast doesn't hide the page from screen readers
         position: "top-end",
         icon: "success",
         title: message,

@@ -1,0 +1,41 @@
+.help-page {
+    min-height: 60vh;
+    padding-top: 40px;
+    padding-bottom: 80px;
+}
+
+.help-tabs {
+    margin-bottom: 24px;
+}
+
+.help-tabs .MuiTab-root.Mui-selected {
+    color: #111;
+}
+
+.help-tabs .MuiTabs-indicator {
+    background: #b76e79;
+}
+
+.help-faq {
+    border-bottom: 1px solid #eee;
+}
+
+.help-terms {
+    line-height: 1.8;
+    padding-inline-start: 20px;
+}
+
+.help-contact {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px 24px;
+    background: #f6f6f6;
+    border-radius: 16px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+}
+
+.help-contact a {
+    color: #111;
+    justify-self: start;
+}

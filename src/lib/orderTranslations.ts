@@ -16,6 +16,7 @@ const orderTranslations = {
         orderCancelled: "Order cancelled",
         orderPaymentConfirmed: "Order moved to processing",
         orderReceived: "Order marked as received",
+        confirmCancel: "Cancel this order?",
     },
     uz: {
         ordersTitle: "Buyurtmalarim",
@@ -32,6 +33,7 @@ const orderTranslations = {
         orderCancelled: "Buyurtma bekor qilindi",
         orderPaymentConfirmed: "Buyurtma jarayonga o‘tkazildi",
         orderReceived: "Buyurtma qabul qilingan deb belgilandi",
+        confirmCancel: "Buyurtma bekor qilinsinmi?",
     },
     ko: {
         ordersTitle: "내 주문",
@@ -48,6 +50,7 @@ const orderTranslations = {
         orderCancelled: "주문이 취소되었습니다.",
         orderPaymentConfirmed: "주문이 처리 단계로 변경되었습니다.",
         orderReceived: "수령 완료로 표시되었습니다.",
+        confirmCancel: "이 주문을 취소할까요?",
     },
     ar: {
         ordersTitle: "طلباتي",
@@ -64,6 +67,7 @@ const orderTranslations = {
         orderCancelled: "تم إلغاء الطلب",
         orderPaymentConfirmed: "تم نقل الطلب إلى المعالجة",
         orderReceived: "تم تأكيد استلام الطلب",
+        confirmCancel: "هل تريد إلغاء هذا الطلب؟",
     },
 };
 
