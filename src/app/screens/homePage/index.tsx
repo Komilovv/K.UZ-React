@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import NewProducts from "./NewProducts";
 import Categories from "./Categories";
 import PopularProducts from "./PopularProducts";
+import Brands from "./Brands";
 import { setNewProducts, setPopularProducts } from "./slice";
 import ProductService from "../../services/ProductService";
 import "../../../css/home.css";
@@ -28,6 +29,7 @@ export default function HomePage({ onAdd }: { onAdd: (item: CartItem) => void })
 
     return (
         <main className="homepage">
+            <Brands />
             <NewProducts onAdd={onAdd} />
             <Categories />
             <PopularProducts onAdd={onAdd} />
