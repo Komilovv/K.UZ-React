@@ -7,6 +7,7 @@ import { serverApi } from "../../../lib/config";
 import { formatPrice } from "../../../lib/format";
 import { toCartItem } from "../../hooks/useBasket";
 import type { CartItem } from "../../../lib/types/search";
+import "../../../css/productCard.css";
 
 interface ProductCardProps {
     product: Product;

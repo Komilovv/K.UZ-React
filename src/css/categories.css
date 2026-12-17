@@ -1,0 +1,42 @@
+.category-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+}
+
+.category-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    color: #111;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.category-photo {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.3s;
+}
+
+.category-link:hover .category-photo {
+    transform: scale(1.06);
+}
+
+@media (max-width: 900px) {
+    .category-row {
+        gap: 24px;
+    }
+
+    .category-photo {
+        width: 100px;
+        height: 100px;
+    }
+}
