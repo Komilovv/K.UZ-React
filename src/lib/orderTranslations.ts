@@ -4,6 +4,8 @@ const orderTranslations = {
     en: {
         ordersTitle: "My orders",
         ordersSubtitle: "Track your purchases and order history.",
+        ordersSummary: "Order summary",
+        ordersSpent: "Total spent",
         ordersPaused: "Paused",
         ordersInProcess: "In process",
         ordersFinished: "Finished",
@@ -21,6 +23,8 @@ const orderTranslations = {
     uz: {
         ordersTitle: "Buyurtmalarim",
         ordersSubtitle: "Xaridlaringiz va buyurtmalar tarixini kuzating.",
+        ordersSummary: "Buyurtmalar xulosasi",
+        ordersSpent: "Jami xarid",
         ordersPaused: "Kutilmoqda",
         ordersInProcess: "Jarayonda",
         ordersFinished: "Yakunlangan",
@@ -38,6 +42,8 @@ const orderTranslations = {
     ko: {
         ordersTitle: "내 주문",
         ordersSubtitle: "구매 내역과 주문 상태를 확인하세요.",
+        ordersSummary: "주문 요약",
+        ordersSpent: "총 구매 금액",
         ordersPaused: "대기 중",
         ordersInProcess: "처리 중",
         ordersFinished: "완료",
@@ -55,6 +61,8 @@ const orderTranslations = {
     ar: {
         ordersTitle: "طلباتي",
         ordersSubtitle: "تابع مشترياتك وسجل طلباتك.",
+        ordersSummary: "ملخص الطلبات",
+        ordersSpent: "إجمالي المشتريات",
         ordersPaused: "معلق",
         ordersInProcess: "قيد المعالجة",
         ordersFinished: "مكتمل",

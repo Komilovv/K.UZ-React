@@ -16,7 +16,9 @@ import { sweetErrorHandling, sweetTopSuccessAlert } from "../../../lib/sweetAler
 import OrderService from "../../services/OrderService";
 import { useGlobals } from "../../hooks/useGlobals";
 import { setFinishedOrders, setPausedOrders, setProcessOrders } from "./slice";
+import OrdersSidebar from "./OrdersSidebar";
 import "../../../css/orders.css";
+import "../../../css/ordersSide.css";
 
 type OrderTab = "PAUSE" | "PROCESS" | "FINISH";
 
@@ -89,62 +91,67 @@ export default function OrdersPage() {
                     </Box>
                 </Box>
 
-                <Tabs
-                    value={activeTab}
-                    onChange={(_, value: OrderTab) => setActiveTab(value)}
-                    className="orders-tabs"
-                    variant="scrollable"
-                    scrollButtons="auto"
-                    aria-label={t("ordersTitle")}
-                >
-                    <Tab value="PAUSE" label={labels.PAUSE} />
-                    <Tab value="PROCESS" label={labels.PROCESS} />
-                    <Tab value="FINISH" label={labels.FINISH} />
-                </Tabs>
+                <Box className="orders-layout">
+                    <Box className="orders-main">
+                    <Tabs
+                        value={activeTab}
+                        onChange={(_, value: OrderTab) => setActiveTab(value)}
+                        className="orders-tabs"
+                        variant="scrollable"
+                        scrollButtons="auto"
+                        aria-label={t("ordersTitle")}
+                    >
+                        <Tab value="PAUSE" label={labels.PAUSE} />
+                        <Tab value="PROCESS" label={labels.PROCESS} />
+                        <Tab value="FINISH" label={labels.FINISH} />
+                    </Tabs>
 
-                {loading ? (
-                    <Stack className="orders-loading">
-                        <CircularProgress />
-                    </Stack>
-                ) : (
-                    <Stack className="orders-list">
-                        {activeTab === "PAUSE" && (
-                            <OrderList
-                                emptyText={t("ordersEmptyPaused")}
-                                busyOrderId={busyOrderId}
-                                currency={currency}
-                                onCancel={(id) => {
-                                    if (window.confirm(t("confirmCancel")))
-                                        updateOrder(id, OrderStatus.DELETE, t("orderCancelled"));
-                                }}
-                                onPay={(id) => updateOrder(id, OrderStatus.PROCESS, t("orderPaymentConfirmed"))}
-                                t={t}
-                                language={i18n.language}
-                                imageBase={serverApi}
-                            />
-                        )}
-                        {activeTab === "PROCESS" && (
-                            <ProcessOrderList
-                                emptyText={t("ordersEmptyProcess")}
-                                busyOrderId={busyOrderId}
-                                onReceive={(id) => updateOrder(id, OrderStatus.FINISH, t("orderReceived"))}
-                                t={t}
-                                language={i18n.language}
-                                imageBase={serverApi}
-                                currency={currency}
-                            />
-                        )}
-                        {activeTab === "FINISH" && (
-                            <FinishedOrderList
-                                emptyText={t("ordersEmptyFinished")}
-                                t={t}
-                                language={i18n.language}
-                                imageBase={serverApi}
-                                currency={currency}
-                            />
-                        )}
-                    </Stack>
-                )}
+                    {loading ? (
+                        <Stack className="orders-loading">
+                            <CircularProgress />
+                        </Stack>
+                    ) : (
+                        <Stack className="orders-list">
+                            {activeTab === "PAUSE" && (
+                                <OrderList
+                                    emptyText={t("ordersEmptyPaused")}
+                                    busyOrderId={busyOrderId}
+                                    currency={currency}
+                                    onCancel={(id) => {
+                                        if (window.confirm(t("confirmCancel")))
+                                            updateOrder(id, OrderStatus.DELETE, t("orderCancelled"));
+                                    }}
+                                    onPay={(id) => updateOrder(id, OrderStatus.PROCESS, t("orderPaymentConfirmed"))}
+                                    t={t}
+                                    language={i18n.language}
+                                    imageBase={serverApi}
+                                />
+                            )}
+                            {activeTab === "PROCESS" && (
+                                <ProcessOrderList
+                                    emptyText={t("ordersEmptyProcess")}
+                                    busyOrderId={busyOrderId}
+                                    onReceive={(id) => updateOrder(id, OrderStatus.FINISH, t("orderReceived"))}
+                                    t={t}
+                                    language={i18n.language}
+                                    imageBase={serverApi}
+                                    currency={currency}
+                                />
+                            )}
+                            {activeTab === "FINISH" && (
+                                <FinishedOrderList
+                                    emptyText={t("ordersEmptyFinished")}
+                                    t={t}
+                                    language={i18n.language}
+                                    imageBase={serverApi}
+                                    currency={currency}
+                                />
+                            )}
+                        </Stack>
+                    )}
+                    </Box>
+                    <OrdersSidebar />
+                </Box>
             </Container>
         </main>
     );

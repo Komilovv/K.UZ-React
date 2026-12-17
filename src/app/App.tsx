@@ -4,6 +4,7 @@ import HomeNavbar from "./components/headers/HomeNavbar";
 import OtherNavbar from "./components/headers/OtherNavbar";
 import Footer from "./components/footer";
 import AuthenticationModal from "./components/auth";
+import AiAssistant from "./components/aiAssistant";
 import MemberService from "./services/MemberService";
 import { useGlobals } from "./hooks/useGlobals";
 import useBasket from "./hooks/useBasket";
@@ -53,6 +54,7 @@ function App() {
                 <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
             <Footer />
+            <AiAssistant />
             <AuthenticationModal
                 signupOpen={signupOpen}
                 loginOpen={loginOpen}

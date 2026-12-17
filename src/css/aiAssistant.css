@@ -1,0 +1,136 @@
+/* Fixed to the bottom corner; logical properties flip it to the left in Arabic (RTL) */
+.ai-assistant {
+    position: fixed;
+    inset-inline-end: 24px;
+    bottom: 24px;
+    z-index: 1200;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.ai-fab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #c98b95, #6f9f84);
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(111, 159, 132, 0.35);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ai-fab:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(166, 95, 107, 0.35);
+}
+
+.ai-fab:focus-visible {
+    outline: 3px solid #a65f6b;
+    outline-offset: 3px;
+}
+
+.ai-fab svg {
+    font-size: 20px;
+}
+
+.ai-panel {
+    width: 320px;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    border: 1px solid #dbe8e0;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 16px 40px rgba(65, 36, 38, 0.18);
+    animation: ai-panel-in 0.2s ease;
+}
+
+@keyframes ai-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+}
+
+.ai-panel-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 12px 14px 18px;
+    background: linear-gradient(135deg, #c98b95, #6f9f84);
+    color: #fff;
+}
+
+.ai-panel-head strong {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.ai-panel-head .MuiIconButton-root {
+    color: #fff;
+}
+
+.ai-panel-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 24px 30px;
+    background: #f3f8f5;
+    text-align: center;
+}
+
+.ai-soon-icon {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(111, 159, 132, 0.15);
+    color: #6f9f84;
+}
+
+.ai-soon-icon svg {
+    font-size: 28px;
+}
+
+.ai-panel-body h3 {
+    margin: 14px 0 6px;
+    color: #a65f6b;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.ai-panel-body p {
+    margin: 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* On phones the button shrinks to an icon so it covers less of the page */
+@media (max-width: 600px) {
+    .ai-assistant {
+        inset-inline-end: 16px;
+        bottom: 16px;
+    }
+
+    .ai-fab {
+        padding: 14px;
+    }
+
+    .ai-fab span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+}
