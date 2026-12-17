@@ -21,7 +21,7 @@
 
 .orders-eyebrow {
     margin: 0 0 8px;
-    color: #b76e79;
+    color: #6f9f84;
     font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -50,7 +50,7 @@
 }
 
 .orders-tabs .MuiTabs-indicator {
-    background: #b76e79;
+    background: #6f9f84;
     height: 2px;
 }
 
@@ -77,7 +77,7 @@
 }
 
 .orders-reference {
-    color: #b76e79;
+    color: #6f9f84;
     letter-spacing: 1px;
 }
 
@@ -167,13 +167,13 @@
 }
 
 .orders-actions .orders-cancel:hover {
-    border-color: #b76e79;
+    border-color: #6f9f84;
     background: #fbf4f3;
 }
 
 .orders-actions .orders-pay,
 .orders-actions .orders-receive {
-    background: #b76e79;
+    background: #6f9f84;
     color: #fff;
 }
 
@@ -220,7 +220,7 @@
 }
 
 .orders-loading .MuiCircularProgress-root {
-    color: #b76e79;
+    color: #6f9f84;
 }
 
 @media (max-width: 600px) {

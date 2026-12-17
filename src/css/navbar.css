@@ -8,7 +8,7 @@
 
 .promo-bar {
     padding: 8px 16px;
-    background: #b76e79;
+    background: #6f9f84;
     color: #fff;
     text-align: center;
     font-size: 14px;
@@ -42,7 +42,7 @@
 
 .navbar-links a:hover,
 .navbar-links a.active {
-    border-bottom-color: #b76e79;
+    border-bottom-color: #6f9f84;
 }
 
 .navbar-actions {
@@ -57,7 +57,7 @@
 }
 
 .basket-badge .MuiBadge-badge {
-    background: #b76e79;
+    background: #6f9f84;
     color: #fff;
 }
 

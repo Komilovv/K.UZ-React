@@ -1,0 +1,88 @@
+.hero-slider {
+    --swiper-theme-color: #fff;
+    --swiper-pagination-bullet-inactive-color: #fff;
+    --swiper-pagination-bullet-inactive-opacity: 0.6;
+}
+
+.hero-slide {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: clamp(360px, 45vw, 560px);
+    padding: 0 max(24px, 8vw);
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+/* a soft dark layer keeps the white text readable on any photo */
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 70%);
+}
+
+[dir="rtl"] .hero-slide::before {
+    background: linear-gradient(270deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.15) 70%);
+}
+
+.hero-slide-content {
+    position: relative;
+    max-width: 520px;
+}
+
+.hero-slide h1 {
+    margin: 0 0 16px;
+    font-size: clamp(32px, 5vw, 60px);
+    font-weight: 300;
+    line-height: 1.15;
+}
+
+.hero-slide p {
+    margin: 0 0 32px;
+    font-size: 18px;
+}
+
+.hero-slide .hero-button {
+    background: #fff !important;
+    color: #111 !important;
+}
+
+/* "fit": the whole picture on the side, with a blurred copy of it filling the background */
+.hero-fit {
+    overflow: hidden;
+}
+
+.hero-blur {
+    position: absolute;
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(28px);
+}
+
+.hero-fit::before {
+    z-index: 1;
+}
+
+.hero-photo {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    inset-inline-end: 12%;
+    height: 100%;
+    width: auto;
+}
+
+.hero-fit .hero-slide-content {
+    z-index: 3;
+}
+
+@media (max-width: 700px) {
+    .hero-photo {
+        inset-inline-end: 0;
+        opacity: 0.35;
+    }
+}
