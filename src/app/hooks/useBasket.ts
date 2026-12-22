@@ -1,11 +1,18 @@
 import { useEffect, useState } from "react";
 import type { CartItem } from "../../lib/types/search";
 import type { Product } from "../../lib/types/product";
+import { isNumber, isObject, readStorage } from "../../lib/storage";
 
-const readCart = (): CartItem[] => {
-    const data = localStorage.getItem("cartData");
-    return data ? JSON.parse(data) : [];
-};
+const isCartItem = (item: unknown): item is CartItem =>
+    isObject(item) &&
+    typeof item._id === "string" &&
+    isNumber(item.quantity) &&
+    isNumber(item.price) &&
+    isNumber(item.left);
+
+// Bad items are dropped; anything that is not an array resets the cart
+const readCart = (): CartItem[] =>
+    readStorage<CartItem[]>("cartData", [], (value) => (Array.isArray(value) ? value.filter(isCartItem) : null));
 
 export const toCartItem = (product: Product, quantity = 1): CartItem => ({
     _id: product._id,
